@@ -6,6 +6,9 @@ variables:
   PIPX_MAN_DIR: ${CI_PROJECT_DIR}/.cache/share/man
 
 before_script:
+  - chmod -R g-w,o-w "$CI_PROJECT_DIR"
+
+before_script:
   - export PATH="$PIPX_BIN_DIR:$PATH"
   - pip install pipx
   - pipx install hatch~=1.18
